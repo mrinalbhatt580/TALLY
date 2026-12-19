@@ -19,4 +19,40 @@ Direction: calm, dense-but-legible tooling for people who read queues all day. C
 - **Accessibility:** visible focus rings, skip link, `aria-current` nav, `aria-sort` table headers, live regions for loading and chat, text alternatives for the chart, reduced motion honoured.
 - **Responsive:** sidebar collapses to a top bar with a menu button below 768px; tables scroll horizontally inside their own container.
 
-Figma: recreate these tokens as Figma variables and frame the Login, Dashboard, Tickets and Assistant screens at 375, 768 and 1280px. Add the link here.
+## Key screens
+
+### Login
+Simple centred form with inline validation and clear error messages.
+
+| Desktop | Mobile |
+|---|---|
+| ![Login desktop](screenshots/login-desktop.png) | ![Login mobile](screenshots/login-mobile.png) |
+
+### Dashboard
+Headline shows how many tickets need attention. Summary figures and a 14-day volume chart sit below it.
+
+| Desktop | Mobile |
+|---|---|
+| ![Dashboard desktop](screenshots/dashboard-desktop.png) | ![Dashboard mobile](screenshots/dashboard-mobile.png) |
+
+### Tickets
+Searchable, filterable, sortable table with pagination.
+
+| Desktop | Mobile |
+|---|---|
+| ![Tickets desktop](screenshots/tickets-desktop.png) | ![Tickets mobile](screenshots/tickets-mobile.png) |
+
+### Assistant
+Streaming AI chat with suggested prompts.
+
+| Desktop | Mobile |
+|---|---|
+| ![Assistant desktop](screenshots/assistant-desktop.png) | ![Assistant mobile](screenshots/assistant-mobile.png) |
+
+## Responsive behaviour
+On screens narrower than 768px the sidebar becomes a top bar with a menu button, the summary figures move to two columns, and the tickets table scrolls sideways inside its own container.
+
+
+
+
+
