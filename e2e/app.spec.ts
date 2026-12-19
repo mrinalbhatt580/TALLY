@@ -26,7 +26,7 @@ test("wrong password shows an error", async ({ page }) => {
   await page.getByLabel("Email").fill(ADMIN.email);
   await page.getByLabel("Password").fill("nope");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("alert")).toContainText("incorrect");
+  await expect(page.getByRole("alert").filter({ hasText: "incorrect" })).toBeVisible();
 });
 
 test("admin can search, filter, sort and paginate tickets", async ({ page }) => {
@@ -56,7 +56,7 @@ test("assistant explains when AI isn't configured", async ({ page }) => {
   await page.goto("/assistant");
   await page.getByLabel("Message").fill("Which tickets are urgent?");
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByRole("alert")).toContainText("isn't configured");
+  await expect(page.getByRole("alert").filter({ hasText: "isn't configured" })).toBeVisible();
 });
 
 test("sign out returns to login", async ({ page }) => {

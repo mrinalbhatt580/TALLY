@@ -4,8 +4,8 @@ const env = {
   AUTH_SECRET: "e2e-secret-e2e-secret-e2e-secret-1234",
   DEMO_ADMIN_PASSWORD: "e2e-admin-pass",
   DEMO_AGENT_PASSWORD: "e2e-agent-pass",
+  GEMINI_API_KEY: "",
 };
-
 export default defineConfig({
   testDir: "./e2e",
   reporter: [["list"], ["html", { open: "never" }]],
