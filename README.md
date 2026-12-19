@@ -3,6 +3,7 @@
 Tally gives support teams a clear view of their ticket queue, fast ticket search, and an AI assistant that answers questions about the tickets a person is allowed to see.
 
 **Target users:** support agents (see their own tickets) and support leads/admins (see the whole team).
+**Design documentation:** see [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)
 
 ## Features
 - Sign in with protected pages and protected API routes (signed, httpOnly session cookie)
