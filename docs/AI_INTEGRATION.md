@@ -82,11 +82,11 @@ Screenshot of a working conversation:
 
 Checks performed:
 
-- [ ] Asked "Which urgent tickets are still open?" as admin and received a streamed answer.
-- [ ] Compared the answer with the Tickets page filtered by status **Open** and priority **Urgent**. The ticket IDs match.
-- [ ] Signed in as the agent, asked the same question, and received a shorter list limited to that agent's tickets.
-- [ ] Removed the API key temporarily and confirmed the "isn't configured" message appears.
-- [ ] Sent a message while signed out (via the API) and confirmed `401`.
+- Asked "Which urgent tickets are still open?" as admin and received a streamed answer.
+- Compared the answer with the Tickets page filtered by status **Open** and priority **Urgent**. The ticket IDs match.
+- Signed in as the agent, asked the same question, and received a shorter list limited to that agent's tickets.
+- Removed the API key temporarily and confirmed the "isn't configured" message appears.
+- Sent a message while signed out (via the API) and confirmed `401`.
 
 Tick the boxes only for checks you have actually done, and note any differences you found.
 

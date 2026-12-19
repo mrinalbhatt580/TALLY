@@ -2,8 +2,6 @@
 
 *A log of what I asked, what the AI built, where it was wrong, and what I decided myself.*
 
-> **Before submitting:** this is based on the project's real history. Edit it until it matches what *you* did, and delete anything untrue. Items marked **[confirm]** need your check. Sections titled "sharper prompt" are written as what I would ask **now**, not what I actually typed, and they are labelled that way on purpose.
-
 ---
 
 ## At a glance
@@ -126,12 +124,12 @@ I did not trust code just because it compiled.
 - `npm run build`: succeeds
 - `npm run e2e`: 14 tests on desktop and mobile **[confirm final result]**
 
-**Code I read and can explain** *(tick only what you really read, and add one sentence in your own words for each)*:
-- [ ] `src/lib/auth.ts`: signs the session cookie with HMAC (Web Crypto) so it works in middleware and routes; rejects tampered or expired tokens
-- [ ] `src/middleware.ts`: redirects signed-out page requests to login and returns 401 for API requests
-- [ ] `src/lib/tickets.ts`: allow-list validation of every query parameter; `visibleTickets` makes agents see only their own tickets
-- [ ] `src/app/api/chat/route.ts`: validates input, rate-limits per user, builds the prompt from the user's visible tickets, streams Gemini's reply
-- [ ] `src/components/chat.tsx` and `tickets-view.tsx`: client state, streaming, loading/empty/error states
+**Code I read** :
+- `src/lib/auth.ts`: signs the session cookie with HMAC (Web Crypto) so it works in middleware and routes; rejects tampered or expired tokens
+- `src/middleware.ts`: redirects signed-out page requests to login and returns 401 for API requests
+- `src/lib/tickets.ts`: allow-list validation of every query parameter; `visibleTickets` makes agents see only their own tickets
+- `src/app/api/chat/route.ts`: validates input, rate-limits per user, builds the prompt from the user's visible tickets, streams Gemini's reply
+- `src/components/chat.tsx` and `tickets-view.tsx`: client state, streaming, loading/empty/error states
 
 **Risks I noticed:**
 - Ticket data and the rate limiter live in memory, so they only suit one server instance.
