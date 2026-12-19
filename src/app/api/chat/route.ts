@@ -54,9 +54,9 @@ export async function POST(req: Request) {
   if (!messages) {
     return NextResponse.json({ error: `Send 1–${MAX_MESSAGES} messages of up to ${MAX_CHARS} characters, ending with a user message.` }, { status: 400 });
   }
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return NextResponse.json({ error: "The AI assistant isn't configured yet. Set ANTHROPIC_API_KEY on the server." }, { status: 503 });
+    return NextResponse.json({ error: "The AI assistant isn't configured yet. Set GEMINI_API_KEY on the server." }, { status: 503 });
   }
 
   const lines = visibleTickets(session)
@@ -64,28 +64,38 @@ export async function POST(req: Request) {
     .map((t) => `${t.id} | ${t.subject} | ${t.customer} | ${t.status} | ${t.priority} | ${t.createdAt.slice(0, 10)}`)
     .join("\n");
 
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   let upstream: Response;
   try {
-    upstream = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6",
-        max_tokens: 700,
-        stream: true,
-        system: systemPrompt(session.email, lines),
-        messages,
-      }),
-      signal: AbortSignal.timeout(30_000),
-    });
+    upstream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt(session.email, lines) }] },
+          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 700, temperature: 0.4 },
+        }),
+        signal: AbortSignal.timeout(30_000),
+      },
+    );
   } catch {
     return NextResponse.json({ error: "Couldn't reach the AI service. Try again in a moment." }, { status: 502 });
   }
-  if (!upstream.ok || !upstream.body) {
-    return NextResponse.json({ error: "The AI service returned an error. Try again in a moment." }, { status: 502 });
+    if (!upstream.ok || !upstream.body) {
+    // Log the real reason on the server only (never send it to the browser).
+    console.error("Gemini error", upstream.status, (await upstream.text().catch(() => "")).slice(0, 500));
+    const hints: Record<number, string> = {
+      400: "The AI service rejected the request. Check that GEMINI_API_KEY is a valid key.",
+      403: "The AI key isn't allowed to use this model. Check the key in Google AI Studio.",
+      404: "That AI model isn't available. Check GEMINI_MODEL.",
+      429: "The AI service's free quota is used up for now. Try again in a minute.",
+    };
+    return NextResponse.json({ error: hints[upstream.status] ?? "The AI service returned an error. Try again in a moment." }, { status: 502 });
   }
 
-  // Convert Anthropic's server-sent events into a plain text stream for the browser.
+  // Convert Gemini's server-sent events into a plain text stream for the browser.
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const reader = upstream.body.getReader();
@@ -103,9 +113,8 @@ export async function POST(req: Request) {
             if (!row.startsWith("data: ")) continue;
             try {
               const evt = JSON.parse(row.slice(6));
-              if (evt.type === "content_block_delta" && evt.delta?.type === "text_delta") {
-                controller.enqueue(encoder.encode(evt.delta.text));
-              }
+              const parts: { text?: string }[] = evt.candidates?.[0]?.content?.parts ?? [];
+              for (const part of parts) if (part.text) controller.enqueue(encoder.encode(part.text));
             } catch {
               /* ignore keep-alive or partial lines */
             }
@@ -122,3 +131,6 @@ export async function POST(req: Request) {
   });
   return new Response(stream, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 }
+
+
+
