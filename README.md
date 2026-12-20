@@ -3,7 +3,7 @@
 Tally gives support teams a clear view of their ticket queue, fast ticket search, and an AI assistant that answers questions about the tickets a person is allowed to see.
 
 **Live demo:** https://tally-lilac-nine.vercel.app/
-**Demo video:** YOUR-VIDEO-LINK
+**Demo video:** https://www.youtube.com/watch?v=hqVo2jrV9pY
 **Target users:** support agents (see their own tickets) and support leads/admins (see the whole team).
 
 **Documentation:** [Design system](docs/DESIGN_SYSTEM.md) · [AI integration](docs/AI_INTEGRATION.md) · [AI development log](docs/AI_DEVELOPMENT.md) · [Testing report](docs/TESTING.md)

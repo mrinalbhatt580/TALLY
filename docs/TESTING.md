@@ -51,6 +51,20 @@
 ### Production build
 ![Production build](screenshots/build.png)
 
+### Lighthouse (deployed site, login page)
+
+| Device | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 60 |
+| Desktop| 100 | 100 | 100 | 60 |
+
+"SEO is 60 because the app is deliberately set to noindex (it's a private dashboard)."
+
+![Lighthouse mobile](screenshots/lighthouse-login-mobile.png)
+![Lighthouse desktop](screenshots/lighthouse-login-desktop.png)
+
+Only the public login page was audited, because the other pages sit behind authentication. Accessibility on the signed-in pages was checked manually (keyboard navigation, labels, focus styles).
+
 ### Continuous integration
 ![CI run](screenshots/ci-green.png)
 
@@ -65,12 +79,11 @@
 
 ## Manual checks
 
-- [ ] Signed in as admin and as agent; the agent sees fewer tickets than the admin
-- [ ] Asked the assistant "Which urgent tickets are still open?" and compared the answer with the Tickets page filtered by Open and Urgent
-- [ ] Resized the browser to about 375px wide; the menu button works and the table scrolls sideways inside its container
-- [ ] Navigated every page using only the keyboard (Tab, Enter, Space); focus is always visible
-- [ ] Tested the deployed site on a real phone
-- [ ] Lighthouse scores on the deployed site: Performance **__**, Accessibility **__**, Best Practices **__**, SEO **__** *(note: SEO may score lower because the app sets `noindex`, as it is a private dashboard)*
+- [✓ ] Signed in as admin and as agent; the agent sees fewer tickets than the admin
+- [✓ ] Asked the assistant "Which urgent tickets are still open?" and compared the answer with the Tickets page filtered by Open and Urgent
+- [ ✓] Resized the browser to about 375px wide; the menu button works and the table scrolls sideways inside its container
+- [ ✓] Navigated every page using only the keyboard (Tab, Enter, Space); focus is always visible
+- [✓ ] Tested the deployed site on a real phone
 
 ## What is not covered
 
@@ -91,14 +104,3 @@ npm run e2e          # builds and starts the app automatically
 ```
 
 
-### Lighthouse (deployed site, login page)
-
-| Device | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|
-| Mobile | 100 | 100 | 100 | 60 |
-| Desktop| 100 | 100 | 100 | 60 |
-
-![Lighthouse mobile](screenshots/lighthouse-login-mobile.png)
-![Lighthouse desktop](screenshots/lighthouse-login-desktop.png)
-
-Only the public login page was audited, because the other pages sit behind authentication. Accessibility on the signed-in pages was checked manually (keyboard navigation, labels, focus styles).

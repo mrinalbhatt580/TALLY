@@ -12,7 +12,7 @@
 | **Build assistant** | Claude (chat): planning, code generation, debugging, Git help |
 | **In-app AI** | Google Gemini API (the streaming ticket assistant) |
 | **Editor / runtime** | VS Code, Node.js, Git, GitHub, GitHub Actions |
-| **Checks I ran myself** | typecheck, lint, 24 unit/component tests, production build, 14 Playwright tests **[confirm final result]** |
+| **Checks I ran myself** | typecheck, lint, 24 unit/component tests, production build, 14 Playwright tests  |
 | **Rule I followed** | The AI writes a draft. Nothing ships until I have run it and can explain it. |
 
 ---
@@ -156,4 +156,3 @@ I did not trust code just because it compiled.
 - No keys or passwords are in the repository. `.env.local` is git-ignored and `.env.example` is empty.
 - The assistant sees only tickets the signed-in user may see, and its answers quote ticket IDs so a person can check them **[confirm you compared one answer against the Tickets page]**.
 - AI output was run, tested and read before submission. Its mistakes (stale model, hidden errors, fragile tests) are listed above rather than hidden.
-- Where AI-written text says something I haven't verified, it is marked **[confirm]** until I have.

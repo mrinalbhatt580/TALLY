@@ -88,7 +88,7 @@ Checks performed:
 - Removed the API key temporarily and confirmed the "isn't configured" message appears.
 - Sent a message while signed out (via the API) and confirmed `401`.
 
-Tick the boxes only for checks you have actually done, and note any differences you found.
+
 
 ## Issues found during development
 
