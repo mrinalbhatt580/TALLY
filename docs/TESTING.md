@@ -89,3 +89,16 @@ npm test
 npx playwright install chromium
 npm run e2e          # builds and starts the app automatically
 ```
+
+
+### Lighthouse (deployed site, login page)
+
+| Device | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 60 |
+| Desktop| 100 | 100 | 100 | 60 |
+
+![Lighthouse mobile](screenshots/lighthouse-login-mobile.png)
+![Lighthouse desktop](screenshots/lighthouse-login-desktop.png)
+
+Only the public login page was audited, because the other pages sit behind authentication. Accessibility on the signed-in pages was checked manually (keyboard navigation, labels, focus styles).
